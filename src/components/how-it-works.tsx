@@ -209,7 +209,7 @@ function StepVisual({ index, v }: { index: number; v: Visuals }) {
                 className="grid grid-cols-[120px_1fr] items-center gap-4 rounded-lg border border-graphite-200 px-4 py-3"
               >
                 <dt className="text-[12px] text-graphite-500">{f}</dt>
-                <RequestValue index={i} value={v.requestValues[i]} aogTitle={v.traceTitle} />
+                <RequestValue index={i} value={v.requestValues[i]} codeTitle={v.platformTitle} />
               </motion.div>
             ))}
           </dl>
@@ -326,13 +326,13 @@ function StepVisual({ index, v }: { index: number; v: Visuals }) {
   );
 }
 
-/* One RFQ value cell. The urgency class is a tagged code with its expansion; the ATA value keeps
+/* One RFQ value cell. The platform is a tagged ICAO code with its expansion; the ATA value keeps
    only the chapter number in `lang="en"` so the localised chapter name still hyphenates natively. */
-function RequestValue({ index, value, aogTitle }: { index: number; value: string; aogTitle: string }) {
+function RequestValue({ index, value, codeTitle }: { index: number; value: string; codeTitle: string }) {
   if (index === 3) {
     return (
       <dd>
-        <abbr lang="en" title={aogTitle} className="code-tag border-emerald-200 bg-emerald-50 text-emerald-700 no-underline">
+        <abbr lang="en" title={codeTitle} className="code-tag border-emerald-200 bg-emerald-50 text-emerald-700 no-underline">
           {value}
         </abbr>
       </dd>
