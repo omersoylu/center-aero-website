@@ -147,11 +147,11 @@ const STOCK_GRID = "grid-cols-[1.3fr_1.3fr_0.5fr_0.6fr] sm:grid-cols-[1.25fr_1.2
 
 function StepVisual({ index, v }: { index: number; v: Visuals }) {
   const { t } = useLang();
-  const { condTitles, urgencyTitle, stnTitle, ataTitle } = t.console;
+  const { condTitles, stnTitle, ataTitle } = t.console;
 
   if (index === 0) {
     return (
-      <Panel title={v.stockTitle} badge={<LiveBadge />}>
+      <Panel title={v.stockTitle} badge={<LiveBadge label={v.listBadge} />}>
         <div className={cn("grid gap-3 border-b border-graphite-100 pb-2 dim-label text-graphite-400", STOCK_GRID)}>
           {v.stockColumns.map((c, i) => {
             const code = i === 2 || i === 3;
@@ -209,7 +209,7 @@ function StepVisual({ index, v }: { index: number; v: Visuals }) {
                 className="grid grid-cols-[120px_1fr] items-center gap-4 rounded-lg border border-graphite-200 px-4 py-3"
               >
                 <dt className="text-[12px] text-graphite-500">{f}</dt>
-                <RequestValue index={i} value={v.requestValues[i]} aogTitle={urgencyTitle.aog} />
+                <RequestValue index={i} value={v.requestValues[i]} aogTitle={v.traceTitle} />
               </motion.div>
             ))}
           </dl>
@@ -231,13 +231,13 @@ function StepVisual({ index, v }: { index: number; v: Visuals }) {
 
   if (index === 2) {
     const offers = [
-      { s: `${v.supplier} A`, stn: "FRA", t: "1.2s", c: "OH" },
-      { s: `${v.supplier} B`, stn: "DXB", t: "1.6s", c: "NE" },
-      { s: `${v.supplier} C`, stn: "LHR", t: "1.9s", c: "OH" },
+      { s: `${v.supplier} A`, stn: "IST", t: v.leadTimes[0], c: "OH" },
+      { s: `${v.supplier} B`, stn: "FRA", t: v.leadTimes[1], c: "NE" },
+      { s: `${v.supplier} C`, stn: "DXB", t: v.leadTimes[2], c: "SV" },
     ];
     const [gearX, gearY] = ANCHORS_737.mainGearL;
     return (
-      <Panel title={v.matchTitle} badge={<LiveBadge />}>
+      <Panel title={v.matchTitle} badge={<LiveBadge label={v.offerBadge} />}>
         {/* Below `sm` the three columns stack (request → leaders → offers) and the mini plate is dropped:
             a 375 px viewport leaves ≈ 100 px per column, too narrow for a 13 px mono P/N beside a drawing. */}
         <div className="grid h-full grid-cols-1 content-center gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-4">
@@ -427,10 +427,10 @@ function CodeLead({ text }: { text: string }) {
   );
 }
 
-function LiveBadge() {
+function LiveBadge({ label }: { label: string }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-700">
-      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 blink" /> LIVE
+      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> {label}
     </span>
   );
 }

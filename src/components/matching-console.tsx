@@ -58,7 +58,7 @@ function UtcClock() {
   );
 }
 
-/** Illustrative "live matching" panel: requests stream in and get matched in seconds. */
+/** Illustrative inventory desk: surplus lines arrive, get reviewed, and receive an offer. Sample data only. */
 export function MatchingConsole() {
   const { t } = useLang();
   const reduce = useReducedMotion();
@@ -79,13 +79,13 @@ export function MatchingConsole() {
           if (alive) setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status: "matched" } : r)));
         }, delay),
       );
-    settle(2, 1300);
+    settle(2, 3200);
     const interval = window.setInterval(() => {
       const id = counter.current++;
       const fresh: Row = { id, idx: id % CONSOLE_REQUESTS.length, status: "searching" };
       setRows((prev) => [fresh, ...prev].slice(0, VISIBLE));
-      settle(id, 1500);
-    }, 3000);
+      settle(id, 3800);
+    }, 5200);
     return () => {
       alive = false;
       window.clearInterval(interval);
@@ -169,7 +169,7 @@ export function MatchingConsole() {
                       </span>
                     </p>
                     <div className="col-span-2 row-start-3 mt-1.5 justify-self-start @md:col-start-3 @md:col-end-4 @md:row-start-1 @md:mt-0 @md:self-center @md:justify-self-end">
-                      <StatusChip status={row.status} offers={r.offers} time={r.time} />
+                      <StatusChip status={row.status} />
                     </div>
                   </div>
                 </motion.li>
@@ -187,7 +187,7 @@ export function MatchingConsole() {
   );
 }
 
-function StatusChip({ status, offers, time }: { status: Row["status"]; offers: number; time: string }) {
+function StatusChip({ status }: { status: Row["status"] }) {
   const { t } = useLang();
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -211,7 +211,7 @@ function StatusChip({ status, offers, time }: { status: Row["status"]; offers: n
           transition={{ duration: 0.35, ease: EASE }}
           className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] text-emerald-300")}
         >
-          {t.console.matched} · {offers} {t.console.offers} · {time}
+          {t.console.matched}
         </motion.span>
       )}
     </AnimatePresence>
