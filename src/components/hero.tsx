@@ -36,9 +36,6 @@ export function Hero() {
               {t.hero.primary}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </ButtonLink>
-            <ButtonLink href="#contact" variant="ghost-light">
-              {t.hero.secondary}
-            </ButtonLink>
           </motion.div>
           <motion.div {...fade(0.9)} className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-graphite-400">
             {t.hero.flow.map((s, i) => (
