@@ -1,6 +1,6 @@
 # Center Aero — Web Sitesi
 
-Center Aero için tek sayfalık tanıtım sitesi. Next.js 16 (App Router), Tailwind CSS v4, `motion` (Framer Motion'ın devamı) ve `lucide-react` ile kuruldu. Bazı bileşen kalıpları 21st.dev'den uyarlandı (dosya başlarındaki notlara bakın).
+Center Aero için tek sayfalık tanıtım sitesi. Next.js 16 (App Router), Tailwind CSS v4, `three`, `motion` ve `lucide-react` ile kuruldu. Bazı bileşen kalıpları 21st.dev'den uyarlandı (dosya başlarındaki notlara bakın).
 
 ## Çalıştırma
 
@@ -13,14 +13,12 @@ npm run start      # üretim sunucusu
 
 ## Yapı
 
-- `src/app/layout.tsx` — fontlar (Manrope, JetBrains Mono), meta veriler, dil sağlayıcısı
 - `src/app/page.tsx` — bölümlerin sırası
-- `src/lib/content.ts` — **tüm metinler** (EN / TR). Kopyayı değiştirmek için yalnızca bu dosyayı düzenleyin.
-- `src/lib/i18n.tsx` — dil bağlamı; seçim `localStorage`'da saklanır (`center-aero-lang`)
-- `src/components/` — bölümler: `hero`, `matching-console`, `platform-marquee`, `claims`, `how-it-works`, `product-groups`, `aircraft-platforms`, `vision`, `audiences`, `contact`, `footer`, `nav`
-- `src/components/logo.tsx` — logo ve işaret, vektör yol olarak gömülü (font gerekmez)
-- `src/app/globals.css` — marka renkleri (grafit `#1F2A37`, zümrüt `#10B981`), yardımcı sınıflar, animasyon keyframe'leri
-- `public/` — logo SVG'leri ve favicon
+- `src/lib/content.ts` — **tüm metinler** (EN / TR); `src/lib/links.ts` — adresler, e-postalar, telefon
+- `src/components/journey/` — kaydırmayla ilerleyen açılış (three.js); süre ve bölümler `timeline.ts`
+- `src/components/line/` — sayfadaki 3D çizgi figürler: `fleet.js` (uçaklar, helikopterler), `figures.js` (ürün grupları), `stage.js` (hepsini çizen tek WebGL sahnesi)
+- `src/components/` — diğer bölümler; `site-chrome.tsx` üst çubuk ve alt bilgi
+- İletişim formu ziyaretçinin e-posta programını dolu açar (parça: rfq@center.aero, stok: supply@centeraero.com)
 
 ## Yayın
 
