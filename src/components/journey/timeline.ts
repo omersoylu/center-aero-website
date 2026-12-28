@@ -1,8 +1,8 @@
 export { MARK } from "../logo";
 
-/** Length of the flight in beats; one beat = 62% of the screen height of scrolling. */
+/** Length of the flight in beats; one beat = 30% of the screen height of scrolling. */
 export const END = 18.7;
-export const BEAT_VH = 62;
+export const BEAT_VH = 30;
 
 /** `from`: beat where the chapter becomes current. `go`: beat the chapter button scrolls to. */
 export const CHAPTERS = [

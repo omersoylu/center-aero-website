@@ -94,10 +94,11 @@ export function mountJourney({ section, stage, tag, captions, rail, onChapter, h
 
   const m = { x: 0, y: 0, sx: 0, sy: 0, inside: false }, far = new THREE.Vector2(9, 9), v = new THREE.Vector3(), q = new THREE.Vector3();
   const strong = tag.querySelector("strong"), small = tag.querySelector("small"), box = tag.querySelector("span");
-  let vw = 1, vh = 1, narrow = false, ratio = Math.min(devicePixelRatio, 2), raf = 0, last = 0, seen = true, p = -1, speed = 0, clock = 0, grow = 0, chapter = -1, slow = 0, count = 0, top = 0, span = 1;
+  let vw = 1, vh = 1, narrow = false, ratio = 1, drop = 1, raf = 0, last = 0, seen = true, p = -1, speed = 0, clock = 0, grow = 0, chapter = -1, slow = 0, count = 0, top = 0, span = 1;
 
   function fit() {
     vw = stage.clientWidth || 1; vh = stage.clientHeight || 1; narrow = vw < 820; const a = vw / vh;
+    ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3e6 / (vw * vh))) * drop;
     r.setPixelRatio(ratio); r.setSize(vw, vh, false); cam.aspect = a; cam.position.set(0, 0, narrow ? 60 / Math.min(1, a * 1.25) : 60 / clamp(a / 1.75, .72, 1));
     cam.updateProjectionMatrix(); cam.updateMatrixWorld(); shared.asp.value = a; const b = section.getBoundingClientRect(); top = b.top + scrollY; span = Math.max(1, section.offsetHeight - vh);
   }
@@ -116,7 +117,7 @@ export function mountJourney({ section, stage, tag, captions, rail, onChapter, h
   let dt = 0;
   function frame(now) {
     raf = requestAnimationFrame(frame); const gap = now - last; last = now; dt = Math.min(.05, Math.max(0, gap / 1000));
-    if (count < 90 && gap < 400) { slow += gap; if (++count === 90 && slow / 90 > 30 && ratio > 1) { ratio = 1; fit(); } }
+    if (gap < 250) { slow += gap; if (++count === 45) { if (slow / 45 > 21 && ratio > .7) { drop *= .82; fit(); } count = slow = 0; } }
     const goal = clamp((scrollY - top) / span) * END, was = p; p = p < 0 || still ? goal : p + (goal - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(goal - p) < .0004) p = goal;
     speed = lerp(speed, clamp(Math.abs(p - (was < 0 ? p : was)) / Math.max(dt, .001) / 3), 1 - Math.exp(-dt * 5));
     clock += still ? 0 : dt; grow += dt * 1.1; const k = 1 - Math.exp(-dt * 4); m.sx += ((m.inside && !still ? m.x : 0) - m.sx) * k; m.sy += ((m.inside && !still ? m.y : 0) - m.sy) * k;
