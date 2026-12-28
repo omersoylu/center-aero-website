@@ -1,36 +1,21 @@
-import { Nav } from "@/components/nav";
-import { Hero } from "@/components/hero";
-import { PlatformMarquee } from "@/components/platform-marquee";
-import { Claims } from "@/components/claims";
-import { SearchAgent } from "@/components/search-agent";
-import { HowItWorks } from "@/components/how-it-works";
-import { ProductGroups } from "@/components/product-groups";
-import { AircraftPlatforms } from "@/components/aircraft-platforms";
-import { Vision } from "@/components/vision";
-import { Audiences } from "@/components/audiences";
-import { Contact } from "@/components/contact";
-import { Footer } from "@/components/footer";
+import { Journey } from "@/components/journey/journey";
+import { Contact, Groups, How, Platforms, Sell, Statement } from "@/components/sections";
+import { Footer, Header } from "@/components/site-chrome";
 
 export default function Page() {
-  // Server Component: evaluated once at build time and passed down as data, so the copyright
-  // year is identical in the prerendered HTML and on the client.
-  const year = new Date().getFullYear();
   return (
     <>
-      <Nav />
+      <Header />
       <main className="flex-1">
-        <Hero />
-        <PlatformMarquee />
-        <Claims />
-        <SearchAgent />
-        <HowItWorks />
-        <ProductGroups />
-        <AircraftPlatforms />
-        <Vision />
-        <Audiences />
+        <Journey />
+        <Statement />
+        <Groups />
+        <Sell />
+        <How />
+        <Platforms />
         <Contact />
       </main>
-      <Footer year={year} />
+      <Footer year={new Date().getFullYear()} />
     </>
   );
 }

@@ -10,13 +10,10 @@
     "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.46.0",
-    "motion": "^13.3.0",
     "next": "16.3.5",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "tailwind-merge": "^3.7.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
