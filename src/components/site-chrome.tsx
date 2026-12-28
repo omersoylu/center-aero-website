@@ -35,14 +35,14 @@ export function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${on ? "border-transparent text-white" : "border-graphite-200 bg-white text-graphite-800"}`}>
       <div className={`${wrap} h-[72px] flex items-center gap-10`}>
         <a href="#top" aria-label="Center Aero" className="shrink-0"><Logo className="h-6 w-auto" /></a>
-        <nav aria-label="Main" className="hidden lg:flex gap-7 text-[15px] font-semibold grow">
+        <nav aria-label="Main" className="hidden xl:flex gap-7 text-[15px] font-semibold whitespace-nowrap grow">
           {links.map(([href, label]) => <a key={href} href={href} className={`transition-colors ${link}`}>{label}</a>)}
         </nav>
-        <div className="hidden lg:flex items-center gap-5"><LangToggle dark={on} /><a href={REQUEST} className={`${btnPrimary} !h-10 !px-5`}>{t.nav.cta}</a></div>
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="ml-auto lg:hidden min-h-11 text-[15px] font-semibold cursor-pointer">{t.nav.menu}</button>
+        <div className="hidden xl:flex items-center gap-5"><LangToggle dark={on} /><a href={REQUEST} className={`${btnPrimary} !h-10 !px-5`}>{t.nav.cta}</a></div>
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="ml-auto xl:hidden min-h-11 text-[15px] font-semibold cursor-pointer">{t.nav.menu}</button>
       </div>
       {open ? (
-        <div className={`${wrap} lg:hidden pb-6`}>
+        <div className={`${wrap} xl:hidden pb-6`}>
           {links.map(([href, label]) => <a key={href} href={href} onClick={() => setOpen(false)} className="block py-3 border-b border-graphite-200 text-lg font-semibold">{label}</a>)}
           <div className="mt-5 flex items-center justify-between"><LangToggle dark={false} /><a href={REQUEST} className={btnPrimary}>{t.nav.cta}</a></div>
         </div>
