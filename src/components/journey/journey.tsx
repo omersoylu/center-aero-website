@@ -40,7 +40,7 @@ export function Journey() {
             <p className="mt-6 mb-0 max-w-[440px] text-[17px] sm:text-lg leading-relaxed text-graphite-300">{t.hero.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-6 pointer-events-auto">
               <a href="#contact" className={btnPrimary}>{t.nav.cta}<Arrow /></a>
-              <a href="#after" className="text-[15px] font-semibold text-graphite-300 hover:text-white">{t.flight.skip}</a>
+              <a href="#after" onClick={(e) => { const el = document.getElementById("after"); if (!el) return; e.preventDefault(); window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 71, behavior: "instant" }); }} className="text-[15px] font-semibold text-graphite-300 hover:text-white">{t.flight.skip}</a>
             </div>
           </div>
         </div>
