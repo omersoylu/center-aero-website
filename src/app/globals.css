@@ -25,6 +25,9 @@
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  --shadow-card: 0 0 #0000;
+  --shadow-console: 0 0 #0000;
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
@@ -57,6 +60,25 @@
   }
 }
 
+@utility container-x {
+  @apply mx-auto w-full max-w-[1280px] px-5 sm:px-10;
+}
+@utility kicker {
+  @apply text-sm font-semibold text-emerald-700;
+}
+@utility dim-label {
+  @apply text-xs font-medium tabular-nums;
+}
+@utility code-tag {
+  @apply inline-flex items-center rounded border px-2 py-1 text-xs font-semibold leading-none tabular-nums;
+}
+@utility grid-lines {
+  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 22px);
+}
+@utility blueprint-grid {
+  background-image: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 22px);
+}
+
 /* Runway centreline rule: real 30 m stripe / 20 m gap ratio. Section dividers on light surfaces. */
 @utility rule-centreline {
   height: 2px;
@@ -69,9 +91,22 @@
   background: radial-gradient(circle, var(--color-emerald-400) 1.2px, transparent 1.9px) 0 50% / 40px 8px repeat-x;
 }
 
-/* Line drawing over a product photo (hover). */
-.ca-card { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+@keyframes ca-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes ca-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes ca-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.ca-orbit { animation: ca-orbit 14s linear infinite; }
+.pulse-ring { animation: ca-pulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.blink { animation: ca-blink 1.6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
+  .pulse-ring, .blink, .ca-orbit { animation: none; }
   html { scroll-behavior: auto; }
 }
