@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Lang } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
-import { EMAIL, PHONE } from "@/lib/links";
+import { CATALOG, EMAIL, PHONE } from "@/lib/links";
 import { Logo } from "./logo";
 import { btnPrimary, wrap } from "./ui";
 
@@ -31,15 +31,17 @@ export function Header() {
   }, []);
   const links = [["#agent", t.nav.agent], ["#how", t.nav.how], ["#groups", t.nav.groups], ["#aircraft", t.nav.aircraft], ["#vision", t.nav.vision], ["#contact", t.nav.contact]];
   const on = dark && !open, link = on ? "text-graphite-300 hover:text-white" : "text-graphite-800 hover:text-emerald-700";
+  const shop = <a href={CATALOG} className={`inline-flex h-10 items-center whitespace-nowrap rounded-full border px-5 text-[15px] font-semibold transition-colors ${on ? "border-white/40 text-white hover:border-white" : "border-graphite-300 text-graphite-800 hover:border-graphite-800"}`}>Shop Parts</a>;
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${on ? "border-transparent text-white" : "border-graphite-200 bg-white text-graphite-800"}`}>
-      <div className={`${wrap} h-[72px] flex items-center gap-10`}>
+      <div className={`${wrap} h-[72px] flex items-center gap-8`}>
         <a href="#top" aria-label="Center Aero" className="shrink-0"><Logo className="h-6 w-auto" /></a>
-        <nav aria-label="Main" className="hidden xl:flex gap-7 text-[15px] font-semibold whitespace-nowrap grow">
+        <nav aria-label="Main" className="hidden xl:flex gap-6 text-[15px] font-semibold whitespace-nowrap grow">
           {links.map(([href, label]) => <a key={href} href={href} className={`transition-colors ${link}`}>{label}</a>)}
         </nav>
-        <div className="hidden xl:flex items-center gap-5"><LangToggle dark={on} /><a href="#contact" className={`${btnPrimary} !h-10 !px-5`}>{t.nav.cta}</a></div>
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="ml-auto xl:hidden min-h-11 text-[15px] font-semibold cursor-pointer">{t.nav.menu}</button>
+        <div className="hidden xl:flex items-center gap-5"><LangToggle dark={on} /><div className="flex gap-2.5">{shop}<a href="#contact" className={`${btnPrimary} !h-10 !px-5`}>{t.nav.cta}</a></div></div>
+        <div className="ml-auto flex items-center gap-4 xl:hidden">{shop}
+        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="min-h-11 text-[15px] font-semibold cursor-pointer">{t.nav.menu}</button></div>
       </div>
       {open ? (
         <div className={`${wrap} xl:hidden pb-6`}>
