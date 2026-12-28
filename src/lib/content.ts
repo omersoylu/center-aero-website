@@ -11,13 +11,12 @@ export type Segment = { key: "commercial" | "rotary" | "business"; label: string
 
 const en = {
   flight: {
-    chapters: { label: "Chapters", names: ["Aircraft", "Engine", "Rotables", "Expendables", "Chemicals", "The center"] },
+    chapters: { label: "Chapters", names: ["Aircraft", "Engine", "Rotables", "Expendables", "The center"] },
     skip: "Skip the flight",
     aircraft: { title: "Every part of it.", body: "Commercial, helicopter and business aviation." },
     engine: { title: "Engine", body: "Life-limited parts, blades and vanes, fuel nozzles, accessories." },
     rotables: { title: "Rotables", body: "Wheels, brakes, actuators, valves, avionics." },
     expendables: { title: "Expendables", body: "Fasteners, seals, filters, bearings." },
-    chemicals: { title: "Chemicals and ground equipment", body: "Sealants, greases and adhesives. Tow bars, jacks and stands." },
     center: { title: "Aviation, centered.", body: "" },
   },
   nav: {
@@ -306,13 +305,12 @@ export type Dictionary = typeof en;
 
 const tr: Dictionary = {
   flight: {
-    chapters: { label: "Bölümler", names: ["Uçak", "Motor", "Rotable", "Sarf", "Kimyasal", "Merkez"] },
+    chapters: { label: "Bölümler", names: ["Uçak", "Motor", "Rotable", "Sarf", "Merkez"] },
     skip: "Uçuşu geç",
     aircraft: { title: "Her parçası.", body: "Sivil havacılık, helikopter ve business jet." },
     engine: { title: "Motor", body: "Ömürlü parçalar, kanatçık ve statorlar, yakıt nozulları, aksesuarlar." },
     rotables: { title: "Rotable", body: "Tekerlek, fren, aktüatör, valf, aviyonik." },
     expendables: { title: "Sarf malzemeleri", body: "Bağlantı elemanı, conta, filtre, rulman." },
-    chemicals: { title: "Kimyasallar ve yer ekipmanı", body: "Sızdırmazlık, gres ve yapıştırıcı. Çekme çubuğu, kriko ve platform." },
     center: { title: "Havacılık, merkezde.", body: "" },
   },
   nav: {

@@ -1,10 +1,9 @@
 import * as THREE from "three";
 import { shared, lerp, clamp, smooth } from "./kit.js";
 import { engine, wheel, joint, aircraft } from "./models.js";
-import { CARDS } from "./card-models.js";
 import { MARK, END, CHAPTERS } from "./timeline";
 
-/* One continuous flight, driven only by scroll: aircraft → engine → wheel → fasteners → chemicals and ground → the mark.
+/* One continuous flight, driven only by scroll: aircraft → engine → wheel → fasteners → the mark.
    Time unit is a "beat"; every value below is a keyframe track [beat, value]. */
 const track = (keys) => (p) => {
   if (p <= keys[0][0]) return keys[0][1];
@@ -24,17 +23,17 @@ const DOCK = [mx(17.4), my(-62.4), 0], HEAD = 2.918, TOP = Math.PI / 2;
 const NACELLE = [-3.7, -2.35, 5.6], GEAR = [1.2, -4.2, 3.85], ZERO = [0, 0, 0];
 
 const A = {
-  vis: track([[0, 1], [3.95, 1], [4.25, 0], [6.85, 0], [7.15, 1], [8.1, 1], [8.4, 0], [15.3, 0], [15.6, 1], [17.6, 1], [17.95, 0]]),
+  vis: track([[0, 1], [3.95, 1], [4.25, 0], [6.85, 0], [7.15, 1], [8.1, 1], [8.4, 0], [13.8, 0], [14.1, 1], [16.1, 1], [16.45, 0]]),
   open: track([[0, 0], [1, 0], [1.6, 1], [2.9, 1], [3.35, 0]]),
-  scatter: track([[15.2, 1], [17, 0]]),
+  scatter: track([[13.7, 1], [15.5, 0]]),
   sel: steps(1.55, 2.95, 10),
-  yaw: track([[0, .66], [.4, .7], [1.5, .34], [2.9, .5], [4, .56], [7, .56], [8.3, -.95], [15.2, 1.2], [16.7, 1.9], [17.6, HEAD]]),
-  pitch: track([[0, .42], [1.5, .62], [2.9, .46], [4, .2], [7, .2], [8.3, -.1], [15.2, .5], [16.7, .7], [17.6, TOP]]),
+  yaw: track([[0, .66], [.4, .7], [1.5, .34], [2.9, .5], [4, .56], [7, .56], [8.3, -.95], [13.7, 1.2], [15.2, 1.9], [16.1, HEAD]]),
+  pitch: track([[0, .42], [1.5, .62], [2.9, .46], [4, .2], [7, .2], [8.3, -.1], [13.7, .5], [15.2, .7], [16.1, TOP]]),
   roll: track([[0, .1], [.5, 0]]),
-  size: zoom([[0, .62], [1.5, .66], [3, .7], [4.2, 3.5], [7, 3.5], [7.55, 1.2], [8.4, 6.2], [15.2, .5], [16.8, .5], [17.6, .165]]),
-  anchor: track([[0, ZERO], [2.9, ZERO], [3.9, NACELLE], [7, NACELLE], [8, GEAR], [15.2, ZERO]]),
-  at: track([[0, [8.5, .6]], [1.4, [1, 2.5]], [2.9, [1, 2.5]], [4, [0, 2]], [8.2, [0, 2]], [15.2, [9.6, .2]]]),
-  off: track([[16.7, [0, 0]], [17.6, [DOCK[0], DOCK[1]]]]),
+  size: zoom([[0, .62], [1.5, .66], [3, .7], [4.2, 3.5], [7, 3.5], [7.55, 1.2], [8.4, 6.2], [13.7, .5], [15.3, .5], [16.1, .165]]),
+  anchor: track([[0, ZERO], [2.9, ZERO], [3.9, NACELLE], [7, NACELLE], [8, GEAR], [13.7, ZERO]]),
+  at: track([[0, [8.5, .6]], [1.4, [1, 2.5]], [2.9, [1, 2.5]], [4, [0, 2]], [8.2, [0, 2]], [13.7, [9.6, .2]]]),
+  off: track([[15.2, [0, 0]], [16.1, [DOCK[0], DOCK[1]]]]),
 };
 const E = {
   vis: track([[3.9, 0], [4.2, 1], [6.85, 1], [7.15, 0]]), open: track([[4.2, 0], [4.85, 1], [6.4, 1], [6.95, 0]]), sel: steps(4.75, 6.5, 8),
@@ -49,8 +48,7 @@ const J = {
   vis: track([[11.1, 0], [11.4, 1], [13.75, 1], [14.05, 0]]), open: track([[11.45, 0], [12.1, 1], [13.5, 1]]), sel: steps(12.05, 13.65, 7),
   yaw: track([[11.1, 1.05], [12.1, .5], [13.6, .34], [14.1, .1]]), size: zoom([[11.1, .16], [11.6, 1.25], [13.6, 1.25], [14.1, .8]]), at: track([[11.1, [0, 2]]]), off: track([[13.6, [0, 0]], [14.1, [-26, 3]]]),
 };
-const C = { vis: track([[13.8, 0], [14.1, 1], [15.35, 1], [15.65, 0]]), open: track([[14.2, 0], [15, 1]]), rise: track([[13.8, -9], [14.4, 0], [15.3, 0], [15.7, 7]]) };
-const M = { draw: track([[16.4, 0], [17.6, 1]]), fill: track([[17.6, 0], [17.95, 1]]), vis: track([[16.4, 0], [16.6, 1]]) };
+const M = { draw: track([[14.9, 0], [16.1, 1]]), fill: track([[16.1, 0], [16.45, 1]]), vis: track([[14.9, 0], [15.1, 1]]) };
 
 export function mountJourney({ section, stage, tag, captions, rail, onChapter, hrefOf }) {
   const off = new AbortController(), on = (el, type, fn, o) => el.addEventListener(type, fn, { ...o, signal: off.signal });
@@ -60,7 +58,7 @@ export function mountJourney({ section, stage, tag, captions, rail, onChapter, h
   r.toneMapping = THREE.NoToneMapping; r.setClearColor(0x0b0e14);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(22, 1, .1, 400);
 
-  const BUILD = { a: aircraft, e: engine, w: wheel, j: joint, c: CARDS.chemicals, g: CARDS.ground }, md = {};
+  const BUILD = { a: aircraft, e: engine, w: wheel, j: joint }, md = {};
   const ensure = (k) => { if (!md[k]) { md[k] = BUILD[k](); scene.add(md[k].rig); } return md[k]; }; ensure("a");
   const idle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 1200 }) : (f) => setTimeout(f, 150);
   const later = () => { if (off.signal.aborted) return; const k = Object.keys(BUILD).find((x) => !md[x]); if (k) { ensure(k); idle(later); } }; idle(later);
@@ -122,13 +120,7 @@ export function mountJourney({ section, stage, tag, captions, rail, onChapter, h
     speed = lerp(speed, clamp(Math.abs(p - (was < 0 ? p : was)) / Math.max(dt, .001) / 3), 1 - Math.exp(-dt * 5));
     clock += still ? 0 : dt; grow += dt * 1.1; const k = 1 - Math.exp(-dt * 4); m.sx += ((m.inside && !still ? m.x : 0) - m.sx) * k; m.sy += ((m.inside && !still ? m.y : 0) - m.sy) * k;
 
-    const lead = [put("a", A, p > 14 ? 1 : 0), put("e", E), put("w", W), put("j", J)].filter(Boolean).sort((a, b) => b.vis - a.vis)[0];
-    const cv = C.vis(p);
-    for (const [key, x, y, s] of [["c", -3.5, 1.9, .56], ["g", 9.5, 2.4, .56]]) {
-      if (cv <= .01) { if (md[key]) md[key].rig.visible = false; continue; }
-      const g = ensure(key), lift = C.rise(p) * (key === "c" ? 1 : 1.25); g.rig.rotation.set(.2 - m.sy * .1, (key === "c" ? -.35 : .4) + m.sx * .1 + (p - 14.6) * .22, 0); g.rig.scale.setScalar(s * (narrow ? .56 : 1));
-      g.rig.position.set(narrow ? (key === "c" ? -4.6 : 4.4) : x, (narrow ? 4.6 : y) + lift, 0); g.pose(dt, { vis: cv, open: C.open(p) * .9, sel: -1, still, grow: 1 });
-    }
+    const lead = [put("a", A, p > 12 ? 1 : 0), put("e", E), put("w", W), put("j", J)].filter(Boolean).sort((a, b) => b.vis - a.vis)[0];
     const mv = M.vis(p); mark.visible = mv > .01;
     if (mark.visible) { const s = narrow ? .8 : 1; mark.scale.setScalar(s); mark.position.set(narrow ? .384 : 9.6, narrow ? 3.92 : .2, 0); mLine.opacity = mv * (1 - M.fill(p)); mFill.opacity = M.fill(p); for (const o of outlines) o.g.setDrawRange(0, Math.floor(M.draw(p) * o.N) + 1); }
 

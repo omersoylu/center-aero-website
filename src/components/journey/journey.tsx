@@ -7,7 +7,7 @@ import { Arrow, btnPrimary, wrap } from "../ui";
 import { BEAT_VH, CAPTIONS, CHAPTERS, END } from "./timeline";
 
 type Flight = { go: (beat: number) => void; stop: () => void };
-const KEYS = ["aircraft", "engine", "rotables", "expendables", "chemicals", "center"] as const;
+const KEYS = ["aircraft", "engine", "rotables", "expendables", "center"] as const;
 
 /* The scroll flight. All text is in the HTML; without WebGL the captions simply stack. */
 export function Journey() {
@@ -47,7 +47,7 @@ export function Journey() {
         {KEYS.map((k) => (
           <div key={k} className={`${k === "center" ? spot : low} pointer-events-none`}>
             <div data-caption={k} className={wrap} style={flat ? undefined : { opacity: 0, visibility: "hidden" }}>
-              <h2 className={`m-0 font-extrabold tracking-[-0.04em] leading-[0.98] ${k === "center" ? "max-w-[9.5em] text-[clamp(36px,4.6vw,72px)]" : k === "chemicals" ? "max-w-[9em] text-[clamp(36px,4vw,60px)]" : "text-[clamp(44px,5.4vw,84px)]"}`}>{t.flight[k].title}</h2>
+              <h2 className={`m-0 font-extrabold tracking-[-0.04em] leading-[0.98] ${k === "center" ? "max-w-[9.5em] text-[clamp(36px,4.6vw,72px)]" : "text-[clamp(44px,5.4vw,84px)]"}`}>{t.flight[k].title}</h2>
               {t.flight[k].body ? <p className="mt-4 mb-0 max-w-[560px] text-[17px] sm:text-lg leading-relaxed text-graphite-300">{t.flight[k].body}</p> : null}
               {k === "center" ? <p className="mt-8 mb-0 pointer-events-auto"><a href="#contact" className={btnPrimary}>{t.nav.cta}<Arrow /></a></p> : null}
             </div>
